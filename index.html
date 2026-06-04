@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vem Ser Bern 💙 | Bernhoeft</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #1a5fca;
+      --blue-dark: #0d3e8a;
+      --blue-light: #3b82f6;
+      --blue-soft: #dbeafe;
+      --blue-glow: rgba(26, 95, 202, 0.18);
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+      --text: #1e293b;
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--gray-50);
+      line-height: 1.6;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(150deg, #0a1f50 0%, #0d3e8a 50%, #1a5fca 100%);
+      position: relative;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Círculos decorativos de fundo */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%);
+      top: -160px; right: -160px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(96,165,250,0.12) 0%, transparent 70%);
+      bottom: -120px; left: -100px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 72px 24px;
+      text-align: center;
+    }
+
+    .hero-brand {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 14px;
+    }
+
+    .hero-logo {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 28px;
+    }
+
+    .hero-logo span {
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255,255,255,0.35);
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(to right, #60a5fa, #3b82f6);
+      border-radius: 2px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.12;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span { color: #60a5fa; }
+
+    .hero p {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.1rem;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ─── CONTAINER ─── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─── SECTION SOBRE ─── */
+    .section-sobre {
+      background: var(--white);
+      padding: 64px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-label .dot {
+      width: 10px; height: 10px;
+      background: var(--blue);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .section-label span {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .section-sobre h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 24px;
+      line-height: 1.25;
+    }
+
+    .section-sobre p {
+      color: var(--gray-600);
+      font-size: 1rem;
+      max-width: 720px;
+      line-height: 1.8;
+    }
+
+    /* ─── VAGAS ─── */
+    .section-vagas {
+      padding: 64px 0;
+      background: var(--gray-50);
+    }
+
+    .section-vagas h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 8px;
+    }
+
+    .section-vagas .subtitle {
+      color: var(--gray-600);
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+    }
+
+    .vagas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .vaga-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .vaga-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: 0 4px 24px var(--blue-glow);
+      transform: translateY(-2px);
+    }
+
+    .vaga-icon {
+      width: 36px; height: 36px;
+      background: var(--blue-soft);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .vaga-card span {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gray-800);
+      line-height: 1.3;
+    }
+
+    /* ─── BENEFÍCIOS ─── */
+    .section-beneficios {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+      padding: 64px 0;
+    }
+
+    .section-beneficios h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .section-beneficios .subtitle {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.95rem;
+      margin-bottom: 36px;
+    }
+
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .beneficio-item {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s;
+    }
+
+    .beneficio-item:hover { background: rgba(255,255,255,0.17); }
+
+    .beneficio-emoji { font-size: 1.4rem; flex-shrink: 0; }
+
+    .beneficio-item span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.35;
+    }
+
+    /* ─── INFOS RÁPIDAS ─── */
+    .info-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 20px 0;
+    }
+
+    .info-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+    }
+
+    .info-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--gray-600);
+      font-weight: 500;
+    }
+
+    .info-pill .icon { font-size: 1rem; }
+    .info-pill strong { color: var(--gray-800); }
+
+    /* ─── FORMULÁRIO ─── */
+    .section-form {
+      padding: 72px 0 96px;
+      background: var(--gray-50);
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .form-header h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 10px;
+    }
+
+    .form-header p {
+      color: var(--gray-600);
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 20px;
+      padding: 48px;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.06);
+    }
+
+    .form-section-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--blue-soft);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      letter-spacing: 0.01em;
+    }
+
+    label .req { color: var(--blue); margin-left: 2px; }
+
+    input, select, textarea {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+      color: var(--gray-800);
+      background: var(--gray-50);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue-light);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; padding-right: 36px; }
+
+    textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+
+    .input-prefix {
+      position: relative;
+    }
+    .input-prefix span {
+      position: absolute;
+      left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--gray-400);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+    .input-prefix input { padding-left: 32px; }
+
+    .radio-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    .radio-label {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gray-50);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gray-600);
+    }
+
+    .radio-label:has(input:checked) {
+      border-color: var(--blue-light);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+    }
+
+    .radio-label input { display: none; }
+
+    .section-divider { margin: 32px 0 24px; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+      color: var(--white);
+      font-family: 'Sora', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(26, 95, 202, 0.35);
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(26, 95, 202, 0.45);
+    }
+
+    .btn-submit:active { transform: translateY(0); }
+
+    /* ─── SUCCESS ─── */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .success-msg .check {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .success-msg h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 10px;
+    }
+
+    .success-msg p { color: var(--gray-600); font-size: 0.95rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--gray-800);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--gray-400);
+      font-size: 0.82rem;
+    }
+
+    footer span { color: #60a5fa; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .hero { min-height: auto; }
+      .form-card { padding: 28px 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+      .radio-group { flex-direction: column; }
+      .vagas-grid { grid-template-columns: 1fr 1fr; }
+      .beneficios-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      .vagas-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── UPLOAD CURRÍCULO ─── */
+    .upload-area {
+      border: 2px dashed var(--gray-200);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      background: var(--gray-50);
+      position: relative;
+    }
+
+    .upload-area:hover, .upload-area.dragover {
+      border-color: var(--blue-light);
+      background: var(--blue-soft);
+    }
+
+    .upload-area input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon { font-size: 2rem; margin-bottom: 8px; }
+
+    .upload-area p {
+      font-size: 0.88rem;
+      color: var(--gray-600);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .upload-area p strong { color: var(--blue); }
+
+    .upload-filename {
+      display: none;
+      margin-top: 12px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-light);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      color: var(--blue);
+      font-weight: 600;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .upload-filename.show { display: flex; }
+
+    /* ─── VAGA CARD clicável ─── */
+    .vaga-card {
+      cursor: pointer;
+    }
+
+    .vaga-card .vaga-arrow {
+      margin-left: auto;
+      color: var(--gray-400);
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .vaga-card:hover .vaga-arrow {
+      color: var(--blue);
+      transform: translateX(3px);
+    }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 74, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 80px rgba(11,31,74,0.25);
+      animation: modalIn 0.25s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+      border-radius: 20px 20px 0 0;
+      padding: 28px 28px 24px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .modal-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      padding-right: 36px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px; right: 18px;
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      line-height: 1;
+    }
+
+    .modal-close:hover { background: rgba(255,255,255,0.28); }
+
+    .modal-body {
+      overflow-y: auto;
+      padding: 28px;
+      flex: 1;
+    }
+
+    .modal-body h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      border-bottom: 2px solid var(--blue-soft);
+      padding-bottom: 8px;
+      margin: 20px 0 12px;
+    }
+
+    .modal-body h3:first-child { margin-top: 0; }
+
+    .modal-body p {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .modal-body ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .modal-body ul li {
+      font-size: 0.88rem;
+      color: var(--gray-600);
+      line-height: 1.6;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .modal-body ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--blue-light);
+      font-size: 0.8rem;
+    }
+
+    .modal-footer {
+      padding: 20px 28px;
+      border-top: 1px solid var(--gray-200);
+      flex-shrink: 0;
+    }
+
+    .modal-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-light) 100%);
+      color: var(--white);
+      font-family: 'Sora', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(26,95,202,0.3);
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .modal-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  </style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-brand">Bem-vindo à</div>
+    <div class="hero-logo">Bernhoeft</div>
+    <div class="hero-divider"></div>
+    <div class="hero-tag">💙 Oportunidades de Carreira</div>
+    <h1>Vem <span>fazer parte</span><br>do nosso time!</h1>
+    <p>Aqui você encontra um ambiente colaborativo, dinâmico e humano, onde cada pessoa tem espaço para crescer.</p>
+  </div>
+</section>
+
+<!-- ─── INFO BAR ─── -->
+<div class="info-bar">
+  <div class="container">
+    <div class="info-bar-inner">
+      <div class="info-pill"><span class="icon">📍</span> <span><strong>Recife - PE</strong></span></div>
+      <div class="info-pill"><span class="icon">💼</span> <span><strong>Efetivo</strong></span></div>
+      <div class="info-pill"><span class="icon">🏡</span> <span><strong>Modelo Híbrido</strong></span></div>
+      <div class="info-pill"><span class="icon">🚀</span> <span><strong>9 vagas abertas</strong></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SOBRE ─── -->
+<section class="section-sobre">
+  <div class="container">
+    <div class="section-label"><div class="dot"></div><span>Sobre a Bernhoeft</span></div>
+    <h2>Somos movidos por desafios,<br>inovação e propósito.</h2>
+    <p>
+      Somos uma empresa que acredita no poder das pessoas para transformar negócios. Atuamos com soluções nas áreas contábil, fiscal, financeira e de Departamento Pessoal, apoiando empresas com organização, conformidade e inteligência para tomada de decisão.<br><br>
+      Mais do que entregar serviços, buscamos construir relações de confiança com nossos clientes e parceiros, sempre com um olhar consultivo, próximo e orientado à excelência. Valorizamos um ambiente colaborativo, dinâmico e humano, onde cada pessoa tem espaço para se desenvolver, propor melhorias e crescer junto com o negócio.<br><br>
+      Se você busca um lugar onde pode aprender, se desenvolver e fazer parte de um time que realmente faz acontecer, <strong>a Bern é o seu lugar 💙</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ─── VAGAS ─── -->
+<section class="section-vagas">
+  <div class="container">
+    <div class="section-label"><div class="dot"></div><span>Vagas Abertas</span></div>
+    <h2>🚀 Oportunidades na Bernhoeft</h2>
+    <p class="subtitle">Confira nossas vagas disponíveis e se candidate abaixo</p>
+    <div class="vagas-grid" id="vagas-grid"><div style="grid-column:1/-1;text-align:center;padding:32px;color:var(--gray-400);font-size:0.9rem;">Carregando vagas...</div></div>
+    </div>
+
+    <div class="form-card">
+      <div id="form-content">
+
+        <!-- DADOS PESSOAIS -->
+        <div class="form-section-title">01 — Dados Pessoais</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="nome">Nome Completo <span class="req">*</span></label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required />
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="telefone">Telefone (WhatsApp) <span class="req">*</span></label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(81) 99999-9999" required />
+          </div>
+          <div class="form-group">
+            <label for="linkedin">LinkedIn</label>
+            <input type="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/seuperfil" />
+          </div>
+          <div class="form-group">
+            <label for="estado">Estado <span class="req">*</span></label>
+            <select id="estado" name="estado" required>
+              <option value="" disabled selected>Selecione o estado</option>
+              <option value="Pernambuco">Pernambuco</option>
+              <option value="São Paulo">São Paulo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cidade">Cidade <span class="req">*</span></label>
+            <input type="text" id="cidade" name="cidade" placeholder="Sua cidade" required />
+          </div>
+        </div>
+
+        <!-- FORMAÇÃO -->
+        <div class="section-divider">
+          <div class="form-section-title">02 — Formação Acadêmica</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="curso">Qual é a sua formação acadêmica? <span class="req">*</span></label>
+            <input type="text" id="curso" name="curso" placeholder="Ex: Ciências Contábeis, Administração..." required />
+          </div>
+          <div class="form-group full">
+            <label>Situação atual da formação <span class="req">*</span></label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="situacao_formacao" value="Concluído" required /> Concluído</label>
+              <label class="radio-label"><input type="radio" name="situacao_formacao" value="Cursando" /> Cursando</label>
+              <label class="radio-label"><input type="radio" name="situacao_formacao" value="Trancado" /> Trancado</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- VAGA -->
+        <div class="section-divider">
+          <div class="form-section-title">03 — Vaga de Interesse</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="vaga">Selecione a vaga que deseja se candidatar <span class="req">*</span></label>
+            <select id="vaga" name="vaga" required>
+              <option value="" disabled selected>Escolha uma vaga</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- EXPERIÊNCIA -->
+        <div class="section-divider">
+          <div class="form-section-title">04 — Experiência Profissional</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Você já trabalhou com mais de uma empresa/carteira de clientes ao mesmo tempo? <span class="req">*</span></label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="multi_empresa" value="Sim" required /> Sim</label>
+              <label class="radio-label"><input type="radio" name="multi_empresa" value="Não" /> Não</label>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="experiencia">Resuma sua experiência profissional <span class="req">*</span></label>
+            <textarea id="experiencia" name="experiencia" placeholder="Descreva suas principais atividades e áreas de atuação..." required></textarea>
+          </div>
+          <div class="form-group full">
+            <label for="pretensao">Pretensão salarial (R$) <span class="req">*</span></label>
+            <div class="input-prefix">
+              <span>R$</span>
+              <input type="number" id="pretensao" name="pretensao" placeholder="Informe o valor mínimo desejável" min="0" required />
+            </div>
+          </div>
+        </div>
+
+          <div class="form-group full">
+            <label>Currículo (PDF) <span class="req">*</span></label>
+            <div class="upload-area" id="upload-area">
+              <input type="file" id="curriculo" name="curriculo" accept=".pdf,.doc,.docx" required />
+              <div class="upload-icon">📄</div>
+              <p><strong>Clique aqui ou arraste seu currículo</strong><br>PDF, DOC ou DOCX · Máximo 5MB</p>
+            </div>
+            <div class="upload-filename" id="upload-filename">
+              <span>📎</span><span id="filename-label"></span>
+            </div>
+          </div>
+
+        <button class="btn-submit" onclick="enviarCandidatura(event)">
+          💙 Enviar Candidatura
+        </button>
+
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="success-msg" id="success-msg">
+        <div class="check">🎉</div>
+        <h3>Candidatura enviada com sucesso!</h3>
+        <p>Recebemos suas informações e entraremos em contato em breve.<br>Boa sorte no processo seletivo — torce por você! 💙</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p>© 2025 <span>Bernhoeft</span> · Todos os direitos reservados · <strong>#VemSerBern 💙</strong></p>
+</footer>
+
+<script>
+  // ── Máscara de telefone ──
+  document.getElementById('telefone').addEventListener('input', function(e) {
+    let v = e.target.value.replace(/\D/g, '').substring(0, 11);
+    if (v.length > 6) v = '(' + v.substring(0,2) + ') ' + v.substring(2,7) + '-' + v.substring(7);
+    else if (v.length > 2) v = '(' + v.substring(0,2) + ') ' + v.substring(2);
+    else if (v.length > 0) v = '(' + v;
+    e.target.value = v;
+  });
+
+  // ── Preview do arquivo selecionado ──
+  document.getElementById('curriculo').addEventListener('change', function() {
+    const file = this.files[0];
+    const area = document.getElementById('upload-area');
+    const label = document.getElementById('filename-label');
+    const badge = document.getElementById('upload-filename');
+    if (file) {
+      label.textContent = file.name;
+      badge.classList.add('show');
+      area.style.borderColor = 'var(--blue-light)';
+      area.style.background = 'var(--blue-soft)';
+    }
+  });
+
+  // ── Drag and drop ──
+  const uploadArea = document.getElementById('upload-area');
+  uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+  uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+  uploadArea.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      document.getElementById('curriculo').files = e.dataTransfer.files;
+      document.getElementById('filename-label').textContent = file.name;
+      document.getElementById('upload-filename').classList.add('show');
+    }
+  });
+
+  // ── Converte arquivo para base64 ──
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // ── Envio da candidatura ──
+  async function enviarCandidatura(e) {
+    e.preventDefault();
+
+    const btn = document.querySelector('.btn-submit');
+
+    // Validação campos de texto
+    const required = document.querySelectorAll('[required]:not([type=radio]):not([type=file])');
+    for (const el of required) {
+      if (!el.value.trim()) {
+        el.focus();
+        el.style.borderColor = '#ef4444';
+        el.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.12)';
+        setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 2500);
+        return;
+      }
+    }
+
+    // Validação radio groups
+    const radios = ['situacao_formacao', 'multi_empresa'];
+    for (const name of radios) {
+      if (!document.querySelector(`input[name="${name}"]:checked`)) {
+        alert('Por favor, preencha todos os campos obrigatórios.');
+        return;
+      }
+    }
+
+    // Validação currículo
+    const curriculoInput = document.getElementById('curriculo');
+    if (!curriculoInput.files[0]) {
+      alert('Por favor, anexe seu currículo.');
+      return;
+    }
+
+    const file = curriculoInput.files[0];
+
+    // Limite de 5MB
+    if (file.size > 5 * 1024 * 1024) {
+      alert('O arquivo é muito grande. Por favor, envie um arquivo de até 5MB.');
+      return;
+    }
+
+    btn.textContent = 'Enviando... ⏳';
+    btn.disabled = true;
+
+    // Converte currículo para base64
+    const curriculoBase64 = await fileToBase64(file);
+
+    const dados = {
+      nome: document.getElementById('nome').value,
+      email: document.getElementById('email').value,
+      telefone: document.getElementById('telefone').value,
+      linkedin: document.getElementById('linkedin').value || 'Não informado',
+      estado: document.getElementById('estado').value,
+      cidade: document.getElementById('cidade').value,
+      curso: document.getElementById('curso').value,
+      situacao_formacao: document.querySelector('input[name="situacao_formacao"]:checked').value,
+      vaga: document.getElementById('vaga').value,
+      multi_empresa: document.querySelector('input[name="multi_empresa"]:checked').value,
+      experiencia: document.getElementById('experiencia').value,
+      pretensao: 'R$ ' + Number(document.getElementById('pretensao').value).toLocaleString('pt-BR'),
+      curriculo_base64: curriculoBase64,
+      curriculo_nome: file.name,
+      curriculo_tipo: file.type,
+    };
+
+    try {
+      const res = await fetch('/.netlify/functions/enviar-candidatura', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dados),
+      });
+
+      if (res.ok) {
+        document.getElementById('form-content').style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+        document.getElementById('candidatura').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        throw new Error('Erro no servidor');
+      }
+    } catch (err) {
+      console.warn('Erro:', err);
+      btn.textContent = '💙 Enviar Candidatura';
+      btn.disabled = false;
+      alert('Ocorreu um erro ao enviar. Por favor, tente novamente.');
+    }
+  }
+
+
+  // ── Vagas padrão (fallback local) ──
+  const vagasPadrao = [
+    { id: 'folha', icone: '📊', titulo: 'Analista de Folha de Pagamento', descricao: 'Se você tem experiência com Folha de pagamento, gosta de atuar de forma detalhista e organizada e está em busca de um ambiente dinâmico para aprender e contribuir com melhorias, essa oportunidade é para você!', atividades: ['Realizar processos de admissões, demissões, férias e licenças', 'Executar a apuração do ponto eletrônico e integração bancária', 'Controlar e gerir benefícios como VT, VR, plano de saúde', 'Elaborar relatórios como provisão de férias e 13º salário', 'Sugerir e apoiar iniciativas de melhoria contínua'], requisitos: ['Ensino superior em Administração, Ciências Contábeis, RH ou correlatas', 'Experiência prévia com Folha de Pagamento', 'Conhecimento em sistemas de Departamento Pessoal', 'Vivência em DP, preferencialmente em BPO', 'Conhecimento intermediário/avançado em Pacote Office'], diferenciais: ['Conhecimento nos sistemas LG, SCI e Domínio', 'Familiaridade com ferramentas digitais de RH', 'Proatividade em projetos de melhoria ou automação'] },
+    { id: 'analistacontabil', icone: '📒', titulo: 'Analista Contábil', descricao: 'Se você possui experiência na área contábil, gosta de atuar de forma analítica, organizada e busca um ambiente dinâmico para aprender e contribuir com melhorias, essa oportunidade é para você!', atividades: ['Realizar lançamentos e classificações contábeis', 'Executar conciliações bancárias e contábeis', 'Apoiar e realizar fechamentos contábeis mensais', 'Elaborar relatórios e demonstrativos contábeis', 'Auxiliar no atendimento a auditorias e fiscalizações'], requisitos: ['Ensino superior completo ou em andamento em Ciências Contábeis', 'Experiência prévia na área contábil', 'Conhecimento intermediário em Excel', 'Conhecimento em rotinas de conciliação e fechamento contábil'], diferenciais: ['Vivência em empresas de contabilidade ou BPO', 'Conhecimento em sistemas contábeis', 'Interesse em automação e melhoria de processos'] },
+    { id: 'assistentecontabil', icone: '📋', titulo: 'Assistente Contábil', descricao: 'Se você está em busca de desenvolvimento profissional na área contábil, gosta de organização e quer aprender na prática, essa oportunidade é para você!', atividades: ['Auxiliar nos lançamentos contábeis', 'Apoiar nas conciliações bancárias', 'Organizar documentos financeiros e contábeis', 'Auxiliar na conferência de notas fiscais', 'Dar suporte no fechamento contábil'], requisitos: ['Estar cursando Ciências Contábeis', 'Conhecimento básico em Pacote Office', 'Organização e atenção aos detalhes', 'Vontade de aprender e se desenvolver'], diferenciais: ['Conhecimento básico em Excel', 'Familiaridade com sistemas contábeis', 'Interesse em processos financeiros'] },
+    { id: 'fiscal', icone: '🗂️', titulo: 'Assistente Fiscal', descricao: 'Se você possui experiência na área fiscal, gosta de atuar de forma analítica, organizada e busca um ambiente dinâmico, essa oportunidade é para você!', atividades: ['Realizar escrituração de notas fiscais de entrada e saída', 'Efetuar conferência e lançamentos fiscais', 'Apoiar na apuração de ICMS, ISS, PIS e COFINS', 'Auxiliar nas entregas de obrigações acessórias', 'Emitir e acompanhar guias de recolhimento'], requisitos: ['Ensino superior em Ciências Contábeis ou Administração', 'Mínimo de 1 ano de experiência fiscal', 'Conhecimento intermediário em Excel', 'Conhecimento em rotinas fiscais e tributárias'], diferenciais: ['Familiaridade com sistemas fiscais e ERP', 'Vivência em empresas de contabilidade ou BPO', 'Interesse em melhoria contínua e automação'] },
+    { id: 'financeiro', icone: '💰', titulo: 'Analista Financeiro', descricao: 'Vaga para atuar em análises financeiras, controles e rotinas do setor financeiro em um ambiente dinâmico e colaborativo.', atividades: ['Apoiar as rotinas financeiras da empresa', 'Realizar conciliações financeiras e bancárias', 'Controlar contas a pagar e a receber', 'Elaborar relatórios e análises financeiras', 'Contribuir com melhorias nos processos do setor'], requisitos: ['Ensino superior em Administração, Ciências Contábeis ou correlatas', 'Experiência prévia na área financeira', 'Conhecimento intermediário/avançado em Excel', 'Organização e atenção aos detalhes'], diferenciais: ['Vivência em empresas de contabilidade ou BPO', 'Familiaridade com sistemas ERP', 'Interesse em automação de processos'] },
+    { id: 'estagiariodp', icone: '🎓', titulo: 'Estágio em Departamento Pessoal', descricao: 'Se você deseja desenvolver sua carreira em DP, gosta de organização e busca aprender sobre processos trabalhistas, essa oportunidade é para você!', atividades: ['Auxiliar no controle de ponto e jornada', 'Apoiar nos processos admissionais e demissionais', 'Organizar documentos de colaboradores', 'Auxiliar no controle de férias e benefícios', 'Atualizar planilhas e controles internos'], requisitos: ['Estar cursando Administração, RH, Ciências Contábeis ou correlatas', 'Conhecimento básico em Pacote Office', 'Organização e atenção aos detalhes', 'Interesse em processos trabalhistas'], diferenciais: ['Conhecimento básico em Excel', 'Familiaridade com sistemas de DP', 'Interesse em legislação trabalhista'] },
+    { id: 'estagiariofinanceiro', icone: '🎓', titulo: 'Estágio no setor Financeiro', descricao: 'Estamos em busca de um(a) Estagiário(a) Financeiro(a) para atuar em um ambiente dinâmico, colaborativo e com foco em aprendizado.', atividades: ['Auxiliar no controle de fundo fixo', 'Apoiar na gestão financeira de contratos', 'Acompanhar conciliações financeiras', 'Auxiliar no processamento de contas a pagar e receber', 'Apoiar nas rotinas administrativas financeiras'], requisitos: ['Estar cursando Administração a partir do 4º período', 'Conhecimento básico em Excel', 'Interesse em gestão financeira', 'Perfil organizado e proativo'], diferenciais: ['Interesse em carreira financeira', 'Facilidade com números', 'Noções de inglês'] },
+    { id: 'gerentefiscal', icone: '🏆', titulo: 'Gerente Fiscal', descricao: 'Responsável por liderar a operação fiscal em ambiente de BPO, garantindo excelência nas entregas, conformidade tributária e alta qualidade no atendimento aos clientes.', atividades: ['Liderar e supervisionar equipe de Coordenadores/Especialistas Fiscais', 'Promover desenvolvimento da equipe via treinamentos e feedbacks', 'Gerir carteira de clientes com atuação consultiva', 'Supervisionar apurações tributárias (Simples, Lucro Presumido e Real)', 'Estabelecer e monitorar KPIs e melhoria contínua', 'Coordenar implantação de novos clientes e projetos', 'Realizar planejamento financeiro da área e definição de OKRs', 'Apoiar o time comercial em propostas técnicas'], requisitos: ['Experiência sólida na área fiscal, preferencialmente em BPO', 'Experiência em liderança de equipes e gestão de carteira', 'Domínio em apurações tributárias: Simples, Lucro Presumido e Real', 'Conhecimento em SPEDs, DCTFWeb, EFD e demais obrigações acessórias', 'Ensino superior completo em Ciências Contábeis, Administração ou correlatas'], diferenciais: ['Pós-graduação ou MBA em Gestão Tributária ou Controladoria', 'Experiência com automação de processos fiscais', 'Perfil estratégico com forte orientação para resultados'] },
+    { id: 'jovemaprendiz', icone: '🌱', titulo: 'Jovem Aprendiz – Administrativo (DP | Contábil | Fiscal)', descricao: 'Estamos em busca de jovens com vontade de aprender e dar os primeiros passos no mercado de trabalho! Excelente oportunidade para desenvolver habilidades práticas nas áreas de DP, Contabilidade ou Fiscal.', atividades: ['🗂️ DP: rotinas de admissão, demissão, controle de ponto e férias', '📒 Contábil: lançamentos básicos, organização de notas fiscais e conciliações', '🗃️ Fiscal: conferência de notas, obrigações acessórias e controle tributário'], requisitos: ['Ter entre 18 e 22 anos (Lei do Jovem Aprendiz – Lei nº 10.097/2000)', 'Estar cursando ou ter concluído o Ensino Médio', 'Conhecimento básico em Pacote Office (Word e Excel)', 'Boa comunicação, organização e vontade de aprender'], diferenciais: ['Interesse em Administração, Ciências Contábeis ou RH', 'Proatividade e curiosidade para aprender na prática', 'Facilidade de comunicação e trabalho em equipe'] },
+  ];
+
+  // ── Carrega vagas da API (Netlify Blobs) ──
+  let vagasData = [];
+
+  async function carregarVagas() {
+    try {
+      const res = await fetch('/.netlify/functions/vagas');
+      if (res.ok) {
+        const data = await res.json();
+        vagasData = Array.isArray(data) && data.length > 0 ? data : vagasPadrao;
+      } else {
+        vagasData = vagasPadrao;
+      }
+    } catch (e) {
+      console.warn('API indisponível, usando vagas padrão.', e);
+      vagasData = vagasPadrao;
+    }
+    renderVagas();
+  }
+
+  function renderVagas() {
+    const grid = document.getElementById('vagas-grid');
+    const select = document.getElementById('vaga');
+
+    if (!vagasData.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:32px;color:var(--gray-400);">Nenhuma vaga disponível no momento.</div>';
+      return;
+    }
+
+    // Renderiza os cards
+    grid.innerHTML = vagasData.map(v => `
+      <div class="vaga-card" onclick="abrirVaga('${v.id}')">
+        <div class="vaga-icon">${v.icone || '📋'}</div>
+        <span>${v.titulo}</span>
+        <span class="vaga-arrow">›</span>
+      </div>
+    `).join('');
+
+    // Atualiza o select
+    select.innerHTML = '<option value="" disabled selected>Escolha uma vaga</option>' +
+      vagasData.map(v => `<option value="${v.titulo}">${v.titulo}</option>`).join('');
+
+    // Atualiza contador
+    const counter = document.querySelector('.info-pill strong:last-of-type');
+    if (counter) counter.textContent = vagasData.length + ' vagas abertas';
+  }
+
+  function abrirVaga(id) {
+    const vaga = vagasData.find(v => v.id === id);
+    if (!vaga) return;
+
+    document.getElementById('modal-title').textContent = vaga.titulo;
+
+    const body = document.getElementById('modal-body');
+    body.innerHTML = `
+      <p>${vaga.descricao || ''}</p>
+      ${vaga.atividades?.length ? `<h3>🎯 O que você vai fazer no dia a dia?</h3><ul>${vaga.atividades.map(a => '<li>' + a + '</li>').join('')}</ul>` : ''}
+      ${vaga.requisitos?.length ? `<h3>🔑 Requisitos</h3><ul>${vaga.requisitos.map(r => '<li>' + r + '</li>').join('')}</ul>` : ''}
+      ${vaga.diferenciais?.length ? `<h3>⭐ Diferenciais</h3><ul>${vaga.diferenciais.map(d => '<li>' + d + '</li>').join('')}</ul>` : ''}
+    `;
+
+    // Pré-seleciona no formulário
+    const select = document.getElementById('vaga');
+    if (select) {
+      for (let opt of select.options) {
+        if (opt.value === vaga.titulo) { opt.selected = true; break; }
+      }
+    }
+
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function fecharModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function fecharModalFora(e) {
+    if (e.target === document.getElementById('modal-overlay')) fecharModal();
+  }
+
+  function irParaFormulario() {
+    fecharModal();
+    setTimeout(() => {
+      document.getElementById('candidatura').scrollIntoView({ behavior: 'smooth' });
+    }, 150);
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharModal(); });
+
+  // Inicia carregamento
+  carregarVagas();
+
+</script>
+
+
+<!-- ─── MODAL VAGAS ─── -->
+<div class="modal-overlay" id="modal-overlay" onclick="fecharModalFora(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-tag">Vaga Aberta · Bernhoeft</div>
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-close" onclick="fecharModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer">
+      <button class="modal-btn" onclick="irParaFormulario()">💙 Quero me candidatar a essa vaga</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin · Vagas Bernhoeft</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0b1f4a; --blue: #1a5fca; --blue-light: #3b82f6; --blue-soft: #dbeafe;
+      --gold: #c9a84c; --white: #fff; --gray-50: #f8fafc; --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0; --gray-400: #94a3b8; --gray-500: #64748b; --gray-700: #334155;
+      --gray-900: #0f172a; --green: #16a34a; --green-soft: #dcfce7; --red: #dc2626; --red-soft: #fee2e2;
+      --radius: 10px;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--gray-50); color: var(--gray-900); }
+
+    /* ── LOGIN ── */
+    .login-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a7a 100%); padding: 24px;
+    }
+    .login-box {
+      background: var(--white); border-radius: 20px; padding: 48px 40px; width: 100%; max-width: 400px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+    }
+    .login-logo { font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .login-sub { font-size: 0.82rem; color: var(--gray-400); margin-bottom: 32px; }
+    .login-box label { font-size: 0.78rem; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 6px; }
+    .login-box input { width: 100%; padding: 11px 14px; border: 1.5px solid var(--gray-200); border-radius: var(--radius); font-size: 0.95rem; outline: none; margin-bottom: 16px; transition: border-color 0.2s; }
+    .login-box input:focus { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+    .login-btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--navy), var(--blue)); color: var(--white); font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.95rem; border: none; border-radius: var(--radius); cursor: pointer; transition: opacity 0.2s; }
+    .login-btn:hover { opacity: 0.9; }
+    .login-error { color: var(--red); font-size: 0.82rem; margin-top: 10px; display: none; text-align: center; }
+
+    /* ── PAINEL ── */
+    #painel { display: none; }
+    .topbar {
+      background: var(--navy); padding: 0 32px; height: 60px; display: flex; align-items: center;
+      justify-content: space-between; position: sticky; top: 0; z-index: 100;
+    }
+    .topbar-brand { font-family: 'Sora', sans-serif; font-weight: 800; color: var(--white); font-size: 1rem; }
+    .topbar-brand span { color: var(--gold); }
+    .topbar-right { display: flex; align-items: center; gap: 16px; }
+    .btn-site { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+    .btn-site:hover { color: var(--white); }
+    .btn-logout { font-size: 0.78rem; color: rgba(255,255,255,0.5); background: none; border: none; cursor: pointer; transition: color 0.2s; }
+    .btn-logout:hover { color: var(--red); }
+
+    .page { max-width: 900px; margin: 0 auto; padding: 36px 24px 80px; }
+
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .page-title { font-family: 'Sora', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--navy); }
+    .page-title span { font-size: 0.82rem; font-weight: 500; color: var(--gray-400); display: block; margin-top: 2px; font-family: 'Inter', sans-serif; }
+
+    .btn-nova { padding: 11px 22px; background: linear-gradient(135deg, var(--blue), var(--blue-light)); color: var(--white); font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.88rem; border: none; border-radius: var(--radius); cursor: pointer; display: flex; align-items: center; gap: 8px; transition: opacity 0.2s, transform 0.15s; box-shadow: 0 4px 16px rgba(26,95,202,0.25); }
+    .btn-nova:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── LISTA DE VAGAS ── */
+    .vagas-lista { display: flex; flex-direction: column; gap: 12px; }
+    .vaga-item {
+      background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px;
+      padding: 18px 22px; display: flex; align-items: center; gap: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: box-shadow 0.2s;
+    }
+    .vaga-item:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .vaga-item-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .vaga-item-info { flex: 1; min-width: 0; }
+    .vaga-item-titulo { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--gray-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vaga-item-meta { font-size: 0.78rem; color: var(--gray-400); margin-top: 3px; }
+    .vaga-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-edit { padding: 7px 16px; background: var(--blue-soft); color: var(--blue); font-size: 0.8rem; font-weight: 600; border: none; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+    .btn-edit:hover { background: #bfdbfe; }
+    .btn-del { padding: 7px 16px; background: var(--red-soft); color: var(--red); font-size: 0.8rem; font-weight: 600; border: none; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+    .btn-del:hover { background: #fecaca; }
+    .drag-handle { color: var(--gray-400); cursor: grab; font-size: 1.1rem; flex-shrink: 0; user-select: none; }
+    .drag-handle:active { cursor: grabbing; }
+    .vaga-item.dragging { opacity: 0.4; }
+    .vaga-item.drag-over { border-color: var(--blue-light); background: var(--blue-soft); }
+
+    /* ── MODAL EDITOR ── */
+    .editor-overlay { display: none; position: fixed; inset: 0; background: rgba(11,31,74,0.5); backdrop-filter: blur(4px); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+    .editor-overlay.open { display: flex; }
+    .editor-box { background: var(--white); border-radius: 20px; width: 100%; max-width: 680px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 24px 80px rgba(11,31,74,0.2); animation: edIn 0.22s ease; }
+    @keyframes edIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+    .editor-head { background: linear-gradient(135deg, var(--navy), var(--blue)); border-radius: 20px 20px 0 0; padding: 22px 28px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .editor-head h2 { font-family: 'Sora', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--white); }
+    .editor-close { background: rgba(255,255,255,0.15); border: none; color: var(--white); width: 30px; height: 30px; border-radius: 50%; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .editor-close:hover { background: rgba(255,255,255,0.28); }
+    .editor-body { overflow-y: auto; padding: 28px; flex: 1; }
+    .editor-foot { padding: 18px 28px; border-top: 1px solid var(--gray-200); display: flex; gap: 10px; justify-content: flex-end; flex-shrink: 0; }
+
+    .field { margin-bottom: 18px; }
+    .field label { font-size: 0.75rem; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 6px; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px 13px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm, 6px);
+      font-family: 'Inter', sans-serif; font-size: 0.9rem; color: var(--gray-900); background: var(--gray-50);
+      outline: none; transition: border-color 0.2s;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--blue-light); background: var(--white); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+    .field textarea { min-height: 80px; resize: vertical; line-height: 1.6; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .lista-campos { display: flex; flex-direction: column; gap: 8px; }
+    .lista-item { display: flex; gap: 8px; align-items: center; }
+    .lista-item input { flex: 1; }
+    .btn-rm { background: var(--red-soft); color: var(--red); border: none; border-radius: 6px; width: 30px; height: 34px; cursor: pointer; font-size: 1rem; flex-shrink: 0; }
+    .btn-add-item { background: none; border: 1.5px dashed var(--gray-200); border-radius: 6px; color: var(--gray-400); font-size: 0.82rem; padding: 7px; cursor: pointer; width: 100%; margin-top: 6px; transition: border-color 0.2s, color 0.2s; }
+    .btn-add-item:hover { border-color: var(--blue-light); color: var(--blue); }
+
+    .btn-cancelar { padding: 10px 20px; background: var(--gray-100); color: var(--gray-500); font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.88rem; border: none; border-radius: var(--radius); cursor: pointer; }
+    .btn-salvar { padding: 10px 24px; background: linear-gradient(135deg, var(--navy), var(--blue)); color: var(--white); font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.88rem; border: none; border-radius: var(--radius); cursor: pointer; box-shadow: 0 4px 14px rgba(26,95,202,0.25); }
+
+    /* ── TOAST ── */
+    .toast { position: fixed; bottom: 28px; right: 28px; z-index: 999; background: var(--navy); color: var(--white); font-family: 'Sora', sans-serif; font-size: 0.88rem; font-weight: 600; padding: 14px 20px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.2); display: none; align-items: center; gap: 10px; animation: toastIn 0.25s ease; }
+    @keyframes toastIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+    .toast.show { display: flex; }
+    .toast.ok { background: var(--green); }
+    .toast.err { background: var(--red); }
+
+    /* ── EMPTY ── */
+    .empty { text-align: center; padding: 60px 24px; color: var(--gray-400); }
+    .empty .icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .empty p { font-size: 0.9rem; }
+
+    @media (max-width: 600px) {
+      .field-row { grid-template-columns: 1fr; }
+      .topbar { padding: 0 16px; }
+      .page { padding: 24px 16px 60px; }
+      .editor-body { padding: 20px; }
+      .page-header { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── LOGIN ── -->
+<div id="login-wrap" class="login-wrap">
+  <div class="login-box">
+    <div class="login-logo">Bernhoeft</div>
+    <div class="login-sub">Painel de Gestão de Vagas · G&C</div>
+    <label for="senha-input">Senha de acesso</label>
+    <input type="password" id="senha-input" placeholder="••••••••••" onkeydown="if(event.key==='Enter') entrar()" />
+    <button class="login-btn" onclick="entrar()">Entrar no painel</button>
+    <div class="login-error" id="login-error">Senha incorreta. Tente novamente.</div>
+  </div>
+</div>
+
+<!-- ── PAINEL ── -->
+<div id="painel">
+  <div class="topbar">
+    <div class="topbar-brand">Bernhoeft <span>· Vagas</span></div>
+    <div class="topbar-right">
+      <a href="/" class="btn-site">← Ver site</a>
+      <button class="btn-logout" onclick="sair()">Sair</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="page-header">
+      <div class="page-title">
+        Vagas Abertas
+        <span id="contagem">carregando...</span>
+      </div>
+      <button class="btn-nova" onclick="novaVaga()">+ Nova vaga</button>
+    </div>
+
+    <div class="vagas-lista" id="vagas-lista">
+      <div class="empty"><div class="icon">⏳</div><p>Carregando vagas...</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── EDITOR MODAL ── -->
+<div class="editor-overlay" id="editor-overlay">
+  <div class="editor-box">
+    <div class="editor-head">
+      <h2 id="editor-titulo">Nova Vaga</h2>
+      <button class="editor-close" onclick="fecharEditor()">✕</button>
+    </div>
+    <div class="editor-body">
+
+      <div class="field-row">
+        <div class="field">
+          <label>Ícone (emoji)</label>
+          <input type="text" id="f-icone" placeholder="📊" maxlength="4" />
+        </div>
+        <div class="field">
+          <label>ID único (sem espaços)</label>
+          <input type="text" id="f-id" placeholder="analista-contabil" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Título da vaga *</label>
+        <input type="text" id="f-titulo" placeholder="Ex: Analista Contábil" />
+      </div>
+
+      <div class="field">
+        <label>Descrição / Sobre a vaga *</label>
+        <textarea id="f-descricao" placeholder="Descrição geral da vaga..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Atividades do dia a dia *</label>
+        <div class="lista-campos" id="lista-atividades"></div>
+        <button class="btn-add-item" onclick="addItem('atividades')">+ Adicionar atividade</button>
+      </div>
+
+      <div class="field">
+        <label>Requisitos *</label>
+        <div class="lista-campos" id="lista-requisitos"></div>
+        <button class="btn-add-item" onclick="addItem('requisitos')">+ Adicionar requisito</button>
+      </div>
+
+      <div class="field">
+        <label>Diferenciais</label>
+        <div class="lista-campos" id="lista-diferenciais"></div>
+        <button class="btn-add-item" onclick="addItem('diferenciais')">+ Adicionar diferencial</button>
+      </div>
+
+    </div>
+    <div class="editor-foot">
+      <button class="btn-cancelar" onclick="fecharEditor()">Cancelar</button>
+      <button class="btn-salvar" onclick="salvarVaga()">💙 Salvar vaga</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<script>
+  let senha = '';
+  let vagas  = [];
+  let editandoIdx = -1;
+  let dragSrcIdx  = -1;
+
+  // ── LOGIN ──
+
+  // ── LOGIN ── carrega do Blobs sem nunca sobrescrever
+  async function entrar() {
+    const s = document.getElementById('senha-input').value.trim();
+    if (!s) return;
+
+    const btnEl = document.querySelector('.login-btn');
+    btnEl.textContent = 'Entrando...';
+    btnEl.disabled = true;
+
+    try {
+      // Valida senha com uma lista vazia — se retornar 200 a senha está certa
+      // IMPORTANTE: usamos um endpoint separado só para checar, sem alterar dados
+      const resCheck = await fetch('/.netlify/functions/vagas-check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ senha: s }),
+      });
+
+      // Se não tiver o endpoint de check, tenta validar carregando as vagas
+      // e fazendo um POST com o que vier — sem inventar dados
+      const resGet = await fetch('/.netlify/functions/vagas');
+      if (!resGet.ok) throw new Error('Erro ao carregar vagas');
+      const vagasBlobs = await resGet.json();
+
+      // Valida senha salvando exatamente o que está no Blobs (sem alterar nada)
+      const resValidar = await fetch('/.netlify/functions/vagas', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ senha: s, vagas: vagasBlobs }),
+      });
+
+      if (resValidar.status === 401) {
+        document.getElementById('login-error').style.display = 'block';
+        btnEl.textContent = 'Entrar no painel';
+        btnEl.disabled = false;
+        return;
+      }
+
+      // Senha certa — usa exatamente o que veio do Blobs
+      senha = s;
+      vagas = Array.isArray(vagasBlobs) ? vagasBlobs : [];
+      document.getElementById('login-wrap').style.display = 'none';
+      document.getElementById('painel').style.display = 'block';
+      renderLista();
+
+    } catch(e) {
+      console.error(e);
+      btnEl.textContent = 'Entrar no painel';
+      btnEl.disabled = false;
+      alert('Erro de conexão. Tente novamente.');
+    }
+  }
+
+  function sair() {
+    senha = '';
+    vagas = [];
+    document.getElementById('senha-input').value = '';
+    document.getElementById('login-error').style.display = 'none';
+    document.getElementById('login-wrap').style.display = 'flex';
+    document.getElementById('painel').style.display = 'none';
+  }
+
+  // ── LISTA ──
+  function renderLista() {
+    const el = document.getElementById('vagas-lista');
+    document.getElementById('contagem').textContent = vagas.length + ' vaga' + (vagas.length !== 1 ? 's' : '');
+
+    if (vagas.length === 0) {
+      el.innerHTML = '<div class="empty"><div class="icon">📭</div><p>Nenhuma vaga cadastrada ainda.<br>Clique em "+ Nova vaga" para começar.</p></div>';
+      return;
+    }
+
+    el.innerHTML = vagas.map((v, i) => `
+      <div class="vaga-item" draggable="true" data-idx="${i}"
+           ondragstart="dragStart(${i})" ondragover="dragOver(event,${i})"
+           ondragleave="dragLeave(${i})" ondrop="dragDrop(${i})">
+        <span class="drag-handle" title="Arrastar para reordenar">⠿</span>
+        <span class="vaga-item-icon">${v.icone || '📋'}</span>
+        <div class="vaga-item-info">
+          <div class="vaga-item-titulo">${v.titulo}</div>
+          <div class="vaga-item-meta">${(v.atividades||[]).length} atividades · ${(v.requisitos||[]).length} requisitos</div>
+        </div>
+        <div class="vaga-actions">
+          <button class="btn-edit" onclick="editarVaga(${i})">✏️ Editar</button>
+          <button class="btn-del"  onclick="deletarVaga(${i})">🗑 Apagar</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── DRAG & DROP (reordenar) ──
+  function dragStart(i) { dragSrcIdx = i; setTimeout(() => document.querySelectorAll('.vaga-item')[i].classList.add('dragging'), 0); }
+  function dragOver(e, i) { e.preventDefault(); document.querySelectorAll('.vaga-item')[i].classList.add('drag-over'); }
+  function dragLeave(i) { document.querySelectorAll('.vaga-item')[i].classList.remove('drag-over'); }
+  function dragDrop(i) {
+    document.querySelectorAll('.vaga-item').forEach(el => el.classList.remove('drag-over', 'dragging'));
+    if (dragSrcIdx === i) return;
+    const item = vagas.splice(dragSrcIdx, 1)[0];
+    vagas.splice(i, 0, item);
+    renderLista();
+    salvarNoBlobs();
+  }
+
+  // ── EDITOR ──
+  function novaVaga() {
+    editandoIdx = -1;
+    document.getElementById('editor-titulo').textContent = 'Nova Vaga';
+    document.getElementById('f-icone').value = '📋';
+    document.getElementById('f-id').value = '';
+    document.getElementById('f-titulo').value = '';
+    document.getElementById('f-descricao').value = '';
+    renderCampos('atividades', []);
+    renderCampos('requisitos', []);
+    renderCampos('diferenciais', []);
+    document.getElementById('editor-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function editarVaga(i) {
+    editandoIdx = i;
+    const v = vagas[i];
+    document.getElementById('editor-titulo').textContent = 'Editar Vaga';
+    document.getElementById('f-icone').value    = v.icone || '📋';
+    document.getElementById('f-id').value       = v.id || '';
+    document.getElementById('f-titulo').value   = v.titulo || '';
+    document.getElementById('f-descricao').value = v.descricao || '';
+    renderCampos('atividades',   v.atividades   || []);
+    renderCampos('requisitos',   v.requisitos   || []);
+    renderCampos('diferenciais', v.diferenciais || []);
+    document.getElementById('editor-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function fecharEditor() {
+    document.getElementById('editor-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function renderCampos(tipo, items) {
+    const el = document.getElementById('lista-' + tipo);
+    el.innerHTML = '';
+    (items.length ? items : ['']).forEach((val, i) => adicionarCampoItem(tipo, val));
+  }
+
+  function adicionarCampoItem(tipo, val) {
+    const el = document.getElementById('lista-' + tipo);
+    const div = document.createElement('div');
+    div.className = 'lista-item';
+    div.innerHTML = `<input type="text" value="${(val||'').replace(/"/g,'&quot;')}" placeholder="Digite aqui..." />
+      <button class="btn-rm" onclick="this.parentElement.remove()">×</button>`;
+    el.appendChild(div);
+  }
+
+  function addItem(tipo) { adicionarCampoItem(tipo, ''); }
+
+  function getItems(tipo) {
+    return [...document.querySelectorAll('#lista-' + tipo + ' input')]
+      .map(el => el.value.trim()).filter(Boolean);
+  }
+
+  async function salvarVaga() {
+    const titulo = document.getElementById('f-titulo').value.trim();
+    if (!titulo) { toast('Informe o título da vaga', 'err'); return; }
+
+    const vaga = {
+      id:          document.getElementById('f-id').value.trim() || titulo.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, ''),
+      icone:       document.getElementById('f-icone').value.trim() || '📋',
+      titulo,
+      descricao:   document.getElementById('f-descricao').value.trim(),
+      atividades:  getItems('atividades'),
+      requisitos:  getItems('requisitos'),
+      diferenciais: getItems('diferenciais'),
+    };
+
+    // Sempre busca o estado mais recente do Blobs antes de salvar
+    // para não perder vagas adicionadas em outra sessão
+    try {
+      const resGet = await fetch('/.netlify/functions/vagas');
+      if (resGet.ok) {
+        const vagasBlobs = await resGet.json();
+        if (Array.isArray(vagasBlobs) && vagasBlobs.length > vagas.length) {
+          vagas = vagasBlobs;
+        }
+      }
+    } catch(e) { /* usa o array local se falhar */ }
+
+    if (editandoIdx >= 0) vagas[editandoIdx] = vaga;
+    else vagas.push(vaga);
+
+    fecharEditor();
+    renderLista();
+    await salvarNoBlobs();
+  }
+
+  async function deletarVaga(i) {
+    if (!confirm(`Apagar a vaga "${vagas[i].titulo}"?`)) return;
+
+    // Busca estado atual do Blobs antes de deletar
+    try {
+      const resGet = await fetch('/.netlify/functions/vagas');
+      if (resGet.ok) {
+        const vagasBlobs = await resGet.json();
+        if (Array.isArray(vagasBlobs) && vagasBlobs.length > 0) {
+          vagas = vagasBlobs;
+        }
+      }
+    } catch(e) { /* usa array local se falhar */ }
+
+    vagas.splice(i, 1);
+    renderLista();
+    await salvarNoBlobs();
+  }
+
+  // ── SALVAR NO NETLIFY BLOBS ──
+  async function salvarNoBlobs() {
+    try {
+      const res = await fetch('/.netlify/functions/vagas', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ senha, vagas }),
+      });
+      if (res.ok) toast('Vagas salvas com sucesso!', 'ok');
+      else toast('Erro ao salvar. Tente novamente.', 'err');
+    } catch {
+      toast('Erro de conexão. Verifique e tente novamente.', 'err');
+    }
+  }
+
+  // ── TOAST ──
+  function toast(msg, tipo) {
+    const el = document.getElementById('toast');
+    el.textContent = tipo === 'ok' ? '✅ ' + msg : '❌ ' + msg;
+    el.className = 'toast show ' + (tipo || '');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.className = 'toast', 3500);
+  }
+
+  // Fechar editor clicando fora
+  document.getElementById('editor-overlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('editor-overlay')) fecharEditor();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharEditor(); });
+</script>
+</body>
+</html>
